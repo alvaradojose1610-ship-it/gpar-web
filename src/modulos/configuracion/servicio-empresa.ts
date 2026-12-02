@@ -32,7 +32,7 @@ export async function obtenerContenidoHero(): Promise<ContenidoHero> {
   try {
     return await unstable_cache(leerContenidoHero, ["contenido-hero"], {
       tags: [TAG_CATALOGO_PUBLICO],
-      revalidate: 300,
+      revalidate: 3600,
     })();
   } catch {
     return {

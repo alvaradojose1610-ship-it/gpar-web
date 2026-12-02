@@ -231,12 +231,12 @@ function claveCache(opciones: unknown) {
   return JSON.stringify(opciones ?? {});
 }
 
-/** Listados públicos cacheados ~5 min; se invalidan con updateTag al editar productos. */
+/** Listados públicos cacheados 1 h; se invalidan con updateTag al editar. Con 5 min Neon no alcanzaba a apagarse. */
 export function listarCategoriasBdCache(linea?: LineaCatalogo) {
   return unstable_cache(
     () => listarCategoriasBd(linea),
     ["catalogo-categorias", claveCache(linea)],
-    { tags: [TAG_CATALOGO_PUBLICO], revalidate: 300 },
+    { tags: [TAG_CATALOGO_PUBLICO], revalidate: 3600 },
   )();
 }
 
@@ -249,7 +249,7 @@ export function listarProductosBdCache(opciones?: {
   return unstable_cache(
     () => listarProductosBd(opciones),
     ["catalogo-productos", claveCache(opciones)],
-    { tags: [TAG_CATALOGO_PUBLICO], revalidate: 300 },
+    { tags: [TAG_CATALOGO_PUBLICO], revalidate: 3600 },
   )();
 }
 
@@ -260,7 +260,7 @@ export function contarProductosBdCache(opciones?: {
   return unstable_cache(
     () => contarProductosBd(opciones),
     ["catalogo-conteo", claveCache(opciones)],
-    { tags: [TAG_CATALOGO_PUBLICO], revalidate: 300 },
+    { tags: [TAG_CATALOGO_PUBLICO], revalidate: 3600 },
   )();
 }
 
@@ -268,6 +268,6 @@ export function contarProductosPorCategoriasBdCache(linea: LineaCatalogo) {
   return unstable_cache(
     () => contarProductosPorCategoriasBd(linea),
     ["catalogo-conteos-linea", claveCache(linea)],
-    { tags: [TAG_CATALOGO_PUBLICO], revalidate: 300 },
+    { tags: [TAG_CATALOGO_PUBLICO], revalidate: 3600 },
   )();
 }
